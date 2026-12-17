@@ -27,6 +27,7 @@ def links(locale):
     return {
         'home': home, 'catalog': prefix + 'apps/', 'discovery': prefix + 'discovery/',
         'network': '/zion-app-network/' if locale == 'en' else '/zion-app-network/home-' + locale + '.html',
+        'project': '/zion-app-network/projects-' + locale + '.html#p-quote-builder-ai',
         'request': '/zion-app-network/datacenter-service-request-guide-2026' + suffix + '.html',
         'operations': prefix + 'apps/operational-planning-tools.html',
         'finops': prefix + 'apps/finops-scenario-estimator.html'
@@ -69,7 +70,7 @@ def render(locale):
 <p id="form-error" class="alert" role="alert" tabindex="-1" hidden></p><div class="actions"><button type="submit" class="primary" id="calculate" disabled>{esc(c['calculate'])}</button><button type="button" id="clear">{esc(c['reset'])}</button></div></form>
 <aside class="panel result-shell" aria-labelledby="result-title"><h2 id="result-title" tabindex="-1">{esc(c['resultTitle'])}</h2><p id="result-placeholder" class="result-body" role="status">{esc(c['emptyResult'])}</p><div id="result" hidden><p class="result-state" id="result-state"></p><p class="result-body" id="result-state-body"></p><dl class="metrics">{metrics}</dl><p class="formula">{esc(c['marginHelp'])}</p><details class="breakdown" open><summary>{esc(c['breakdown'])}</summary><table><tbody>{rows}</tbody></table></details><div id="result-notes-wrap" hidden><h3>{esc(c['resultNotes'])}</h3><p class="notes-output" id="result-notes"></p></div><p class="scope">{esc(c['steps'][3][1])}</p><div class="actions"><button type="button" id="copy-result">{esc(c['copy'])}</button><button type="button" id="print-result">{esc(c['print'])}</button></div><p id="copy-status" class="help" role="status"></p></div></aside></section>
 <section class="section" aria-labelledby="workflow-title"><h2 id="workflow-title">{esc(c['workflowTitle'])}</h2><ol class="steps">{steps}</ol><div class="example"><h3>{esc(c['exampleTitle'])}</h3><p>{esc(c['exampleText'])}</p></div></section>
-<section class="section" aria-labelledby="related-title"><h2 id="related-title">{esc(c['relatedTitle'])}</h2><div class="grid">{related}</div></section></main>
+<section class="section" aria-labelledby="related-title"><h2 id="related-title">{esc(c['relatedTitle'])}</h2><div class="grid">{related}</div><p><a href="{u['project']}">{esc(c['projectLink'])}</a></p></section></main>
 <footer><div class="wrap"><p>{esc(c['footer'])}</p><nav aria-label="{esc(c['catalog'])}">{navigation}<a href="https://github.com/Zion-support/quote-builder-ai">{esc(c['source'])}</a></nav><p>Zion Tech Group · 2026</p></div></footer><script type="application/json" id="quote-copy">{runtime}</script></body></html>
 '''
 

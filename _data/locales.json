@@ -130,6 +130,7 @@
     "exampleTitle": "Worked example",
     "exampleText": "If the complete recorded cost is 1,000 and markup is 40%, the planning price is 1,400. The difference is 400, which is 28.57% of the price. This arithmetic example is not a market rate or a promised profit.",
     "relatedTitle": "Continue the same planning task",
+    "projectLink": "Find this planner in the app catalog",
     "related": [
       [
         "request",
@@ -288,6 +289,7 @@
     "exampleTitle": "Exemplo de cálculo",
     "exampleText": "Se o custo completo registrado for 1.000 e o markup for 40%, o preço de planejamento será 1.400. A diferença de 400 representa 28,57% do preço. Este exemplo aritmético não é tarifa de mercado nem promessa de lucro.",
     "relatedTitle": "Continue o planejamento",
+    "projectLink": "Ver este planejador no catálogo de apps",
     "related": [
       [
         "request",
@@ -446,6 +448,7 @@
     "exampleTitle": "Ejemplo de cálculo",
     "exampleText": "Si el coste completo registrado es 1.000 y el recargo es del 40%, el precio de planificación es 1.400. La diferencia de 400 representa el 28,57% del precio. Este ejemplo aritmético no es una tarifa de mercado ni una promesa de beneficio.",
     "relatedTitle": "Continúe con la planificación",
+    "projectLink": "Ver este planificador en el catálogo de apps",
     "related": [
       [
         "request",
@@ -604,6 +607,7 @@
     "exampleTitle": "Exemple de calcul",
     "exampleText": "Si le coût complet enregistré est de 1 000 et la majoration de 40 %, le prix de planification est de 1 400. La différence de 400 représente 28,57 % du prix. Cet exemple arithmétique n’est ni un tarif de marché ni une promesse de bénéfice.",
     "relatedTitle": "Poursuivez votre planification",
+    "projectLink": "Voir cet outil dans le catalogue d’applications",
     "related": [
       [
         "request",
@@ -762,6 +766,7 @@
     "exampleTitle": "Rechenbeispiel",
     "exampleText": "Bei vollständigen erfassten Kosten von 1.000 und 40 % Aufschlag beträgt der Planungspreis 1.400. Die Differenz von 400 entspricht 28,57 % des Preises. Dieses Rechenbeispiel ist kein Marktpreis und kein Gewinnversprechen.",
     "relatedTitle": "Planung fortsetzen",
+    "projectLink": "Diesen Planer im App-Katalog ansehen",
     "related": [
       [
         "request",
