@@ -67,6 +67,22 @@ class Pages(unittest.TestCase):
                 for key in ['h1','lead','privacy','formError','reviewed','draft','footer','formula','markupHelp','noscript']:
                     self.assertNotEqual(content[key], base[key])
 
+    def test_planner_links_back_to_its_exact_localized_catalog_card(self):
+        labels = {
+            'en': 'Find this planner in the app catalog',
+            'pt': 'Ver este planejador no catálogo de apps',
+            'es': 'Ver este planificador en el catálogo de apps',
+            'fr': 'Voir cet outil dans le catalogue d’applications',
+            'de': 'Diesen Planer im App-Katalog ansehen',
+        }
+        for locale, label in labels.items():
+            with self.subTest(locale=locale):
+                source = renderer.render(locale)
+                expected = f'/zion-app-network/projects-{locale}.html#p-quote-builder-ai'
+                self.assertEqual([a for a in Page(source).all('a') if a.get('href') == expected], [{'href': expected}])
+                related = source.split('aria-labelledby="related-title"', 1)[1].split('</section>', 1)[0]
+                self.assertIn(f'<a href="{expected}">{label}</a>', related)
+
     def test_same_locale_related_links_and_no_external_runtime(self):
         for locale in renderer.LOCALES:
             p = Page(renderer.render(locale))
