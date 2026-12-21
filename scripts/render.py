@@ -28,7 +28,7 @@ def links(locale):
         'home': home, 'catalog': prefix + 'apps/', 'discovery': prefix + 'discovery/',
         'network': '/zion-app-network/' if locale == 'en' else '/zion-app-network/home-' + locale + '.html',
         'project': '/zion-app-network/projects-' + locale + '.html#p-quote-builder-ai',
-        'request': '/zion-app-network/datacenter-service-request-guide-2026' + suffix + '.html',
+        'request': '/zion-app-network/datacenter-service-request-guide-2026' + suffix + '.html#prepare-quote',
         'operations': prefix + 'apps/operational-planning-tools.html',
         'finops': prefix + 'apps/finops-scenario-estimator.html'
     }
@@ -45,7 +45,12 @@ def render(locale):
     metrics = ''.join(f'<div class="metric'+(' highlight' if key == 'price' else '')+f'"><dt>{esc(c[label])}</dt><dd id="{key}-value"></dd></div>' for key, label in [('total','total'),('markup','markupResult'),('floor','floor'),('price','price'),('profit','profit'),('margin','margin')])
     rows = ''.join(f'<tr><th scope="row">{esc(label)}</th><td id="result-{id}"></td></tr>' for id, label, _ in c['costs'])
     steps = ''.join(f'<li><h3>{esc(title)}</h3><p>{esc(body)}</p></li>' for title, body in c['steps'])
-    related = ''.join(f'<article class="card"><h3><a href="{u[key]}">{esc(title)}</a></h3><p>{esc(body)}</p></article>' for key, title, body in c['related'])
+    related = ''.join(
+        f'<article class="card"><h3><a href="{u[key]}"'
+        + (f' hreflang="{c["lang"]}"' if key == 'request' else '')
+        + f'>{esc(title)}</a></h3><p>{esc(body)}</p></article>'
+        for key, title, body in c['related']
+    )
     runtime_keys = ['intl','costs','steps','sampleNote','stale','emptyResult','formError','zeroError','required','moneyError','markupError','draft','reviewed','draftBody','reviewedBody','total','markupResult','floor','price','profit','margin','resultNotes','summaryHeading','summaryStatus','summaryScope','formula','copied','copyFailed']
     runtime = json.dumps({key:c[key] for key in runtime_keys}, ensure_ascii=False).replace('<','\\u003c')
     structured = json.dumps({'@context':'https://schema.org','@type':'WebPage','name':c['title'],'description':c['description'],'inLanguage':c['lang'],'url':ORIGIN+route(locale)},ensure_ascii=False).replace('<','\\u003c')

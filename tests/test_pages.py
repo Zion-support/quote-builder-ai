@@ -83,6 +83,21 @@ class Pages(unittest.TestCase):
                 related = source.split('aria-labelledby="related-title"', 1)[1].split('</section>', 1)[0]
                 self.assertIn(f'<a href="{expected}">{label}</a>', related)
 
+    def test_quote_checklist_opens_the_precise_same_language_section(self):
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                source = renderer.render(locale)
+                section = source.split('aria-labelledby="related-title"', 1)[1].split('</section>', 1)[0]
+                expected = f'/zion-app-network/datacenter-service-request-guide-2026{suffix}.html#prepare-quote'
+                links = Page(section).all('a')
+                self.assertEqual(links[0], {'href': expected, 'hreflang': renderer.LOCALES[locale]['lang']})
+                unchanged = ['operations', 'finops', 'discovery', 'project']
+                self.assertEqual(links[1:], [{'href': renderer.links(locale)[key]} for key in unchanged])
+                self.assertEqual(len(Page(section).all('article')), 4)
+                urls = [a['href'] for a in Page(source).all('a') if 'datacenter-service-request-guide-2026' in a['href']]
+                self.assertEqual(urls, [expected])
+
     def test_same_locale_related_links_and_no_external_runtime(self):
         for locale in renderer.LOCALES:
             p = Page(renderer.render(locale))
