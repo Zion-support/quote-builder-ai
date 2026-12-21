@@ -134,8 +134,8 @@
     "related": [
       [
         "request",
-        "Prepare a datacenter service request",
-        "Define the task, assets, access and completion evidence."
+        "Check access, timing and quote assumptions",
+        "Review the site, service window and what the supplier must confirm before quoting."
       ],
       [
         "operations",
@@ -293,8 +293,8 @@
     "related": [
       [
         "request",
-        "Prepare uma solicitação de serviço em datacenter",
-        "Defina tarefa, ativos, acesso e evidências de conclusão."
+        "Confira acesso, horários e premissas da cotação",
+        "Revise o local, a janela de atendimento e o que o fornecedor precisa confirmar antes da cotação."
       ],
       [
         "operations",
@@ -452,8 +452,8 @@
     "related": [
       [
         "request",
-        "Prepare una solicitud de servicio en centro de datos",
-        "Defina tarea, activos, acceso y evidencias de finalización."
+        "Revise el acceso, los horarios y los supuestos del presupuesto",
+        "Compruebe el lugar, la ventana de servicio y lo que debe confirmar el proveedor antes de cotizar."
       ],
       [
         "operations",
@@ -611,8 +611,8 @@
     "related": [
       [
         "request",
-        "Préparez une demande de service en datacenter",
-        "Définissez la tâche, les actifs, l’accès et les preuves de réalisation."
+        "Vérifiez l’accès, les horaires et les hypothèses du devis",
+        "Vérifiez le site, le créneau d’intervention et les points que le fournisseur doit confirmer avant le devis."
       ],
       [
         "operations",
@@ -770,8 +770,8 @@
     "related": [
       [
         "request",
-        "Datacenter-Serviceanfrage vorbereiten",
-        "Definieren Sie Aufgabe, Geräte, Zugang und Abschlussnachweise."
+        "Zugang, Zeitfenster und Angebotsannahmen prüfen",
+        "Prüfen Sie den Standort, das Einsatzfenster und welche Angaben der Anbieter vor dem Angebot bestätigen muss."
       ],
       [
         "operations",
