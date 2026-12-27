@@ -92,11 +92,26 @@ class Pages(unittest.TestCase):
                 expected = f'/zion-app-network/datacenter-service-request-guide-2026{suffix}.html#prepare-quote'
                 links = Page(section).all('a')
                 self.assertEqual(links[0], {'href': expected, 'hreflang': renderer.LOCALES[locale]['lang']})
-                unchanged = ['operations', 'finops', 'discovery', 'project']
-                self.assertEqual(links[1:], [{'href': renderer.links(locale)[key]} for key in unchanged])
+                unchanged = ['operations', 'finops']
+                self.assertEqual(links[1:3], [{'href': renderer.links(locale)[key]} for key in unchanged])
+                lang = renderer.LOCALES[locale]['lang']
+                self.assertEqual(links[3], {'href': f'/{locale}/discovery/#dq', 'lang': lang, 'hreflang': lang})
+                self.assertEqual(links[4:], [{'href': renderer.links(locale)['project']}])
                 self.assertEqual(len(Page(section).all('article')), 4)
                 urls = [a['href'] for a in Page(source).all('a') if 'datacenter-service-request-guide-2026' in a['href']]
                 self.assertEqual(urls, [expected])
+
+    def test_all_discovery_links_open_the_native_questionnaire(self):
+        for locale, content in renderer.LOCALES.items():
+            with self.subTest(locale=locale):
+                source = renderer.render(locale)
+                expected = f'/{locale}/discovery/#dq'
+                self.assertEqual(renderer.links(locale)['discovery'], expected)
+                discovery = [a for a in Page(source).all('a')
+                             if '/discovery/' in a.get('href', '')]
+                lang = content['lang']
+                self.assertEqual(discovery, [{'href': expected, 'lang': lang, 'hreflang': lang}] * 3)
+                self.assertNotIn('href="/discovery/"', source)
 
     def test_same_locale_related_links_and_no_external_runtime(self):
         for locale in renderer.LOCALES:
