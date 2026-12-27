@@ -25,7 +25,7 @@ def links(locale):
     home = '/' if locale == 'pt' else '/' + locale + '/'
     suffix = '' if locale == 'en' else '-pt-br' if locale == 'pt' else '-' + locale
     return {
-        'home': home, 'catalog': prefix + 'apps/', 'discovery': prefix + 'discovery/',
+        'home': home, 'catalog': prefix + 'apps/', 'discovery': '/' + locale + '/discovery/#dq',
         'network': '/zion-app-network/' if locale == 'en' else '/zion-app-network/home-' + locale + '.html',
         'project': '/zion-app-network/projects-' + locale + '.html#p-quote-builder-ai',
         'request': '/zion-app-network/datacenter-service-request-guide-2026' + suffix + '.html#prepare-quote',
@@ -39,7 +39,12 @@ def render(locale):
     u = links(locale)
     language_links = ''.join(f'<a href="{route(l)}" lang="{d["lang"]}" hreflang="{d["lang"]}"' + (' aria-current="page"' if l == locale else '') + f'>{esc(d["name"])}</a>' for l, d in LOCALES.items())
     alternates = '\n'.join(f'<link rel="alternate" hreflang="{d["lang"]}" href="{ORIGIN + route(l)}">' for l, d in LOCALES.items())
-    navigation = ''.join(f'<a href="{u[k]}">{esc(c[k])}</a>' for k in ('home', 'catalog', 'network', 'discovery'))
+    navigation = ''.join(
+        f'<a href="{u[k]}"'
+        + (f' lang="{c["lang"]}" hreflang="{c["lang"]}"' if k == 'discovery' else '')
+        + f'>{esc(c[k])}</a>'
+        for k in ('home', 'catalog', 'network', 'discovery')
+    )
     fields = ''.join(f'''<div class="field"><label for="{id}">{esc(label)}</label><input type="text" inputmode="decimal" id="{id}" required maxlength="16" aria-describedby="{id}-help decimal-help {id}-error" autocomplete="off"><span class="help" id="{id}-help">{esc(help_text)}</span><p class="error" id="{id}-error" hidden></p></div>''' for id, label, help_text in c['costs'])
     currency_options = ''.join(f'<option value="{v}"' + (' selected' if v == c['currency'] else '') + f'>{v}</option>' for v in ('USD', 'BRL', 'EUR', 'GBP'))
     metrics = ''.join(f'<div class="metric'+(' highlight' if key == 'price' else '')+f'"><dt>{esc(c[label])}</dt><dd id="{key}-value"></dd></div>' for key, label in [('total','total'),('markup','markupResult'),('floor','floor'),('price','price'),('profit','profit'),('margin','margin')])
@@ -48,6 +53,7 @@ def render(locale):
     related = ''.join(
         f'<article class="card"><h3><a href="{u[key]}"'
         + (f' hreflang="{c["lang"]}"' if key == 'request' else '')
+        + (f' lang="{c["lang"]}" hreflang="{c["lang"]}"' if key == 'discovery' else '')
         + f'>{esc(title)}</a></h3><p>{esc(body)}</p></article>'
         for key, title, body in c['related']
     )
