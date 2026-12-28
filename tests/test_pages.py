@@ -113,6 +113,26 @@ class Pages(unittest.TestCase):
                 self.assertEqual(discovery, [{'href': expected, 'lang': lang, 'hreflang': lang}] * 3)
                 self.assertNotIn('href="/discovery/"', source)
 
+    def test_documented_supplier_scope_example_and_native_link(self):
+        suffixes = {'en': '', 'pt': 'index-pt-br.html', 'es': 'index-es.html', 'fr': 'index-fr.html', 'de': 'index-de.html'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                c = renderer.LOCALES[locale]
+                source = renderer.render(locale)
+                example = source.split('<div class="example">', 1)[1].split('</div>', 1)[0]
+                expected = '/ai-procurement-copilot/' + suffix + '#scope-example'
+                self.assertEqual([a for a in Page(example).all('a')], [
+                    {'id': 'procurement-scope-link', 'href': expected, 'lang': c['lang'], 'hreflang': c['lang']}])
+                self.assertEqual([a for a in Page(source).all('a') if a.get('href', '').startswith('/ai-procurement-copilot/')], Page(example).all('a'))
+                self.assertIn('<p id="supplier-comparison">' + renderer.esc(c['comparisonText']), example)
+                self.assertIn('800', c['comparisonText'])
+                self.assertIn('900', c['comparisonText'])
+                self.assertIn(renderer.esc(c['comparisonLink']), example)
+                self.assertEqual(len(Page(source).all('a')), 23)
+                if locale != 'en':
+                    self.assertNotEqual(c['comparisonText'], renderer.LOCALES['en']['comparisonText'])
+                    self.assertNotEqual(c['comparisonLink'], renderer.LOCALES['en']['comparisonLink'])
+
     def test_same_locale_related_links_and_no_external_runtime(self):
         for locale in renderer.LOCALES:
             p = Page(renderer.render(locale))
