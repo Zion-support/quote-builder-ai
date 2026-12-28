@@ -129,6 +129,8 @@
     ],
     "exampleTitle": "Worked example",
     "exampleText": "If the complete recorded cost is 1,000 and markup is 40%, the planning price is 1,400. The difference is 400, which is 28.57% of the price. This arithmetic example is not a market rate or a promised profit.",
+    "comparisonText": "Fictional supplier comparison: A quotes 800 for parts but does not document freight; B quotes 900 including freight. The 800 is not a complete cost and does not establish that A is cheaper. Leave freight unknown until written evidence confirms it; do not enter zero merely to obtain a planning price. Neither offer is approved.",
+    "comparisonLink": "Compare documented inclusions and exclusions",
     "relatedTitle": "Continue the same planning task",
     "projectLink": "Find this planner in the app catalog",
     "related": [
@@ -288,6 +290,8 @@
     ],
     "exampleTitle": "Exemplo de cálculo",
     "exampleText": "Se o custo completo registrado for 1.000 e o markup for 40%, o preço de planejamento será 1.400. A diferença de 400 representa 28,57% do preço. Este exemplo aritmético não é tarifa de mercado nem promessa de lucro.",
+    "comparisonText": "Comparação fictícia de fornecedores: A cota 800 pelas peças, mas não documenta o frete; B cota 900 com frete incluso. Os 800 não são custo completo nem comprovam que A é mais barato. Deixe o frete em aberto até a confirmação por escrito; não informe zero apenas para obter um preço de planejamento. Nenhuma proposta está aprovada.",
+    "comparisonLink": "Compare inclusões e exclusões documentadas",
     "relatedTitle": "Continue o planejamento",
     "projectLink": "Ver este planejador no catálogo de apps",
     "related": [
@@ -447,6 +451,8 @@
     ],
     "exampleTitle": "Ejemplo de cálculo",
     "exampleText": "Si el coste completo registrado es 1.000 y el recargo es del 40%, el precio de planificación es 1.400. La diferencia de 400 representa el 28,57% del precio. Este ejemplo aritmético no es una tarifa de mercado ni una promesa de beneficio.",
+    "comparisonText": "Comparación ficticia de proveedores: A cotiza 800 por las piezas, pero no documenta el transporte; B cotiza 900 con transporte incluido. Los 800 no son un coste completo ni demuestran que A sea más barato. Deja el transporte pendiente hasta contar con confirmación escrita; no introduzcas cero solo para obtener un precio de planificación. Ninguna oferta está aprobada.",
+    "comparisonLink": "Compara inclusiones y exclusiones documentadas",
     "relatedTitle": "Continúe con la planificación",
     "projectLink": "Ver este planificador en el catálogo de apps",
     "related": [
@@ -606,6 +612,8 @@
     ],
     "exampleTitle": "Exemple de calcul",
     "exampleText": "Si le coût complet enregistré est de 1 000 et la majoration de 40 %, le prix de planification est de 1 400. La différence de 400 représente 28,57 % du prix. Cet exemple arithmétique n’est ni un tarif de marché ni une promesse de bénéfice.",
+    "comparisonText": "Comparaison fictive de fournisseurs : A propose 800 pour les pièces sans documenter le transport ; B propose 900 transport inclus. Les 800 ne constituent pas un coût complet et ne prouvent pas que A soit moins cher. Laissez le transport non renseigné en attendant une confirmation écrite ; ne saisissez pas zéro uniquement pour obtenir un prix de planification. Aucune offre n’est approuvée.",
+    "comparisonLink": "Comparer les inclusions et exclusions documentées",
     "relatedTitle": "Poursuivez votre planification",
     "projectLink": "Voir cet outil dans le catalogue d’applications",
     "related": [
@@ -765,6 +773,8 @@
     ],
     "exampleTitle": "Rechenbeispiel",
     "exampleText": "Bei vollständigen erfassten Kosten von 1.000 und 40 % Aufschlag beträgt der Planungspreis 1.400. Die Differenz von 400 entspricht 28,57 % des Preises. Dieses Rechenbeispiel ist kein Marktpreis und kein Gewinnversprechen.",
+    "comparisonText": "Fiktiver Lieferantenvergleich: A bietet Teile für 800 an, ohne die Fracht zu dokumentieren; B bietet 900 inklusive Fracht an. Die 800 sind keine vollständigen Kosten und belegen nicht, dass A günstiger ist. Lassen Sie die Fracht offen, bis eine schriftliche Bestätigung vorliegt; geben Sie nicht nur deshalb null ein, um einen Planungspreis zu erhalten. Keines der Angebote ist genehmigt.",
+    "comparisonLink": "Dokumentierte Ein- und Ausschlüsse vergleichen",
     "relatedTitle": "Planung fortsetzen",
     "projectLink": "Diesen Planer im App-Katalog ansehen",
     "related": [
